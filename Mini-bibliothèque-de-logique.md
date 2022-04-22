@@ -20,6 +20,7 @@ v=por.VariableIndexable("voisin",2,valeurs_connues)
 ``̀ 
 
 Le premier argument correspond au nom de la variable, le second au nombre d'indices de cette variable, et le troisième aux valeurs sur lesquelles est définie la variable. Ici on met `None` de partout en voulant dire que l'on ne connaît pas la valeur de la relation. Si par exemple on sait que les cases `0` et `1` sont voisines et que les cases `3` et `4` ne sont pas voisines on aurait pu faire:
+
 ``̀ python
 valeurs_connues={(i,j): None for i in range(N) for i in range(N)}
 valeurs_connues[0,1]=True
