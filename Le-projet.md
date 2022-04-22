@@ -11,4 +11,4 @@ Nous avons commencé par formaliser les règles du Rikudo (voir [Theorie.pdf](..
 4. Traduire le problème au format DIMACS et demander au SAT-Solveur de le résoudre
 5. Interpréter la réponse.
 
-Pour les étapes 2 et 3 nous avons créer une petite bibliothèque nous permettant de travailler avec le premier ordre et de passer en forme normale conjonctive. Pour cela voir [[Mini-bibliothèque-de-logique]].
+Pour les étapes 2 et 3 nous avons créer une petite bibliothèque nous permettant de travailler avec le premier ordre et de passer en forme normale conjonctive. Pour cela voir [[Mini-bibliothèque-de-logique:-premier-ordre]].
