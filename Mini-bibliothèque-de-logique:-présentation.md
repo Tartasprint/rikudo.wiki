@@ -12,12 +12,15 @@ Cette petite bibliothèque comprend 5 modules:
 
 # Cas général d'utilisation
 
+
+Here is a simple flow chart:
+
 ```mermaid
-graph TD
-    A[Formule du premier ordre] -->|".build()"| B[Formule propositionelle]
-    B -->|".simplif()"| C[Formule propositionnelle simplifiée]
-    C -->|".deplacer_negations()"| D["Formule propositionnelle simplifiée<br>avec les négations seulement sur les littéraux"]
-    D -->|".conjonc()"| E[Forme normale conjonctive]
-    E-->|"Dimacs+Sat Solveur"| F[Solution]
+graph TD;
+    A-->B;
+    A-->C;
+    B-->D;
+    C-->D;
 ```
+
 
