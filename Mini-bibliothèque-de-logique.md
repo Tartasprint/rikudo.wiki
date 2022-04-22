@@ -36,7 +36,7 @@ On peut ensuite utiliser des quantificateurs, `Pourtout` et `Ilexiste`. Les quan
 
 
 ```python
-R0 = por.Pourtout(i, range(N), por.Ilexiste(j, range(N), v._(i,j)
+R0 = por.Pourtout(i, range(N), por.Ilexiste(j, range(N), v._(i,j)))
 ```
 
 On remarque que lorsqu'on fait `v._(i,j)` on transforme `v` qui était une `VariableIndexable` en `VariableIndexee` indexée par `i` et `j`.
