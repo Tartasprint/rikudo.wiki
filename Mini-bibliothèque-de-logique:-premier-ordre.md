@@ -72,7 +72,7 @@ ma_constante=Index.const(5)
 
 Il est parfois nécessaire d'effectuer des opérations sur les indices, on peut pour l'instant créer un nouvel indice `c` correspondant à l'addition d'un indice `a` avec `b` un entier ou un autre indice:
 
-``̀ python
+```python
 x_plus_y = x+y
 x_plus_x = x+x
 ```
@@ -81,8 +81,9 @@ Dans le cadre du projet nous n'avions besoin que de `+`, mais les autres opérat
 
 On peut aussi vouloir construire une relation à partir d'indices; alors nous avons défini `x!=y`, qui agit un peu comme une `VariableIndexee` dont la valeur sera déterminée lors du passage à la forme propositionnelle:
 
-``̀ python
+```python
 Pourtout(x, range(N),
     Pourtout(y, range(N),
         (x!=y).implique((x+y)!=(x+x))
 ))
+```
