@@ -1,0 +1,31 @@
+# Utilisation
+Le module `premier_ordre.py` permet de faire de la logique du premier ordre (les quantificateurs agissant sur un domaine spécifié).
+
+On peut créer un index (ou indice ou variable entière) avec la classe `Index`:
+
+```python
+import premier_ordre as por
+x=por.Index("x")
+y=por.Index("y")
+```
+
+Un indice possède un nom et une valeur. Lors de sa création l'indice n'a pas de valeur. Pour l'instant le nom ne sert à rien.
+
+Pour faire de la logique on a besoin de relations. Dans notre bibliothèque une relation est appelée variable, et on la crée avec la classe `VariableIndexable`. On définit ici une variable qui représente si deux cases sont voisines ou non:
+
+``̀ python
+N_CASES = 30
+valeurs_connues={(i,j): None for i in range(N) for i in range(N)}
+v=por.VariableIndexable("voisin",2,valeurs_connues)
+``̀ 
+
+Le premier argument correspond au nom de la variable, le second au nombre d'indices de cette variable, et le troisième aux valeurs sur lesquelles est définie la variable. Ici on met `None` de partout en voulant dire que l'on ne connaît pas la valeur de la relation. Si par exemple on sait que les cases `0` et `1` sont voisines et que les cases `3` et `4` ne sont pas voisines on aurait pu faire:
+``̀ python
+valeurs_connues={(i,j): None for i in range(N) for i in range(N)}
+valeurs_connues[0,1]=True
+valeurs_connues[1,0]=True
+valeurs_connues[3,4]=False
+valeurs_connues[4,3]=False
+``̀ 
+
+Cela permet lorsqu'on connaît certaines informations par la suite d'éliminer des clauses (par exemple si on a un `False` dans un `a et b` on peut remplacer le tout par `False`).
