@@ -5,6 +5,10 @@ L'objectif est de résoudre le problème du Rikudo (voir [Theorie.pdf](../blob/m
 # Approche utilisée
 
 Nous avons commencé par formaliser les règles du Rikudo (voir [Theorie.pdf](../blob/master/Theorie.pdf)). Après quoi le projet se décompose dans les parties suivantes:
-* Construire et représenter un problème
-* Traduire les règles en instruction pour l'ordinateur ([regles.py](../blob/master/regles.py))
-* 
+1. Construire et représenter un problème
+2. Exprimer les règles en instructions ([regles.py](../blob/master/regles.py))
+3. Les transformer en forme normale conjonctive
+4. Traduire le problème au format DIMACS et demander au SAT-Solveur de le résoudre
+5. Interpréter la réponse.
+
+Pour les étapes 2 et 3 nous avons créer une petite bibliothèque nous permettant de travailler avec le premier ordre et de passer en forme normale conjonctive. Pour cela voir [[Mini-bibliothèque-de-logique]].
