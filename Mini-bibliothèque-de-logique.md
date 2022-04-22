@@ -15,7 +15,7 @@ Pour faire de la logique on a besoin de relations. Dans notre bibliothèque une 
 
 
 ```python
-N_CASES = 30
+N_CASES = 5
 valeurs_connues={(i,j): None for i in range(N) for i in range(N)}
 v=por.VariableIndexable("voisin",2,valeurs_connues)
 ```
@@ -31,3 +31,12 @@ valeurs_connues[4,3]=False
 ```
 
 Cela permet lorsqu'on connaît certaines informations par la suite d'éliminer des clauses (par exemple si on a un `False` dans un `a et b` on peut remplacer le tout par `False`).
+
+On peut ensuite utiliser des quantificateurs, `Pourtout` et `Ilexiste`. Les quantificateurs on besoin de trois arguments, l'indice qu'ils lient, le domaine que va parcourir l'indice, et l'expression concernée. Par exemple pour dire que toutes les case ont une voisine:
+
+
+```python
+R0 = por.Pourtout(i, range(N), por.Ilexiste(j, range(N), v._(i,j)
+```
+
+On remarque que lorsqu'on fait `v._(i,j)` on transforme `v` qui était une `VariableIndexable` en `VariableIndexee` indexée par `i` et `j`.
