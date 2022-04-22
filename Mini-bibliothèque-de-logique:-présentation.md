@@ -12,15 +12,15 @@ Cette petite bibliothèque comprend 5 modules:
 
 # Cas général d'utilisation
 
+1. On a une formule du premier ordre.
 
-Here is a simple flow chart:
+2. On applique `.build()` et on passe à la logique propositionnelle
 
-```mermaid
-graph TD;
-    A-->B;
-    A-->C;
-    B-->D;
-    C-->D;
-```
+3. En appliquant `.simplif()`, on élimine les équivalences et les implications.
+On regroupe aussi les et/ou binaires imbriqués en `Produit` et `Somme`. On travaille maintenant dans la logique propositionnelle simplifiée.
 
+4. On déplace les négations sur les littéraux uniquement en faisant `.deplacer_negation()`.
 
+5. On transforme l'expression en forme normale conjonctive avec `.conjonc()`. On obtient une `fnc.Clause`.
+
+6. À l'aide de la classe `Dimacs` on demande au SAT Solveur de résoudre le problème et on récupère la solution.
