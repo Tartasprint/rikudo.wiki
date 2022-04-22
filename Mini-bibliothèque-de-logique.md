@@ -40,3 +40,11 @@ R0 = por.Pourtout(i, range(N), por.Ilexiste(j, range(N), v._(i,j)))
 ```
 
 On remarque que lorsqu'on fait `v._(i,j)` on transforme `v` qui était une `VariableIndexable` en `VariableIndexee` indexée par `i` et `j`.
+
+`R0` est une formule du premier ordre, on peut la transformer en formule propositionnelle en utilisant la méthode `build`:
+
+```python
+R0_prop = R0.build()
+```
+
+Pour faire cela les quantificateurs vont faire parcourir les indices sur les domaines, en instanciant les expressions avec les valeurs prises par les indices, puis en les liant par des ou (`Ilexiste`) ou des et (`Pourtout`).
