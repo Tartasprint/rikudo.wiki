@@ -48,3 +48,41 @@ R0_prop = R0.build()
 ```
 
 Pour faire cela les quantificateurs vont faire parcourir les indices sur les domaines, en instanciant les expressions avec les valeurs prises par les indices, puis en les liant par des ou (`Ilexiste`) ou des et (`Pourtout`).
+
+# Combinaison d'expressions
+
+On peut combiner deux expression `a` et `b` comme suit:
+
+| Logique | Python    |
+| ------- | --------- |
+|  a ou b | `a.ou(b)` |
+|  a et b | `a.et(b)` |
+|   a=>b  | `a.implique(b)` |
+|   a<=>b  | `a.equiv(b)` |
+
+Pour la négation on utilise directement la classe `premier_ordre.Non` (par ex: non(a) est `premier_ordre.Non(a)`).
+
+# Manipulation des indices
+
+On peut avoir besoin d'une constante entière, on pourra alors utiliser `Index.const`:
+
+```python
+ma_constante=Index.const(5)
+```
+
+Il est parfois nécessaire d'effectuer des opérations sur les indices, on peut pour l'instant créer un nouvel indice `c` correspondant à l'addition d'un indice `a` avec `b` un entier ou un autre indice:
+
+``̀ python
+x_plus_y = x+y
+x_plus_x = x+x
+```
+
+Dans le cadre du projet nous n'avions besoin que de `+`, mais les autres opérations pourraient facilement être construites.
+
+On peut aussi vouloir construire une relation à partir d'indices; alors nous avons défini `x!=y`, qui agit un peu comme une `VariableIndexee` dont la valeur sera déterminée lors du passage à la forme propositionnelle:
+
+``̀ python
+Pourtout(x, range(N),
+    Pourtout(y, range(N),
+        (x!=y).implique((x+y)!=(x+x))
+))
